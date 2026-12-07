@@ -17,7 +17,11 @@ in {
       font-family-italic = lib.mkForce "Maple Mono NF CN";
       font-family-bold-italic = lib.mkForce "Maple Mono NF CN";
 
-      mouse-scroll-multiplier = 0.5;
+      mouse-scroll-multiplier = 0.8;
     };
+    xdg.configFile."systemd/user/app-com.mitchellh.ghostty.service.d/90-gtk-blur.conf".text = ''
+      [Service]
+      Environment=GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1
+    '';
   };
 }

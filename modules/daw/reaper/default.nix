@@ -5,9 +5,8 @@
   inputs,
   ...
 }: let
-  reaper-wayland = inputs.reaper-flake.packages.${pkgs.system}.reaper.override {
-    waylandSwellSupport = true;
-  };
+  reaper =
+    inputs.reaper-flake.packages.${pkgs.system}.reaper.override {};
 in {
   home.packages = with pkgs.unstable; [
     (symlinkJoin {
@@ -34,7 +33,7 @@ in {
           $out/share/applications/cockos-reaper.desktop \
           --replace-fail \
           "Exec=reaper %F" \
-          "Exec=env GDK_BACKEND=x11 reaper %F"
+          "Exec=env GDK_BACKEND=x11 /run/current-system/sw/bin/pw-jack reaper %F"
       '';
     })
   ];

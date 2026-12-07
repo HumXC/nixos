@@ -112,7 +112,7 @@ in {
   };
   boot = {
     supportedFilesystems = ["ntfs"];
-    initrd.verbose = false;
+
     plymouth.enable = true;
     kernelPackages = pkgs.linuxPackages_xanmod_latest;
     loader = {

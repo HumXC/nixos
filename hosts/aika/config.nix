@@ -111,7 +111,6 @@ in {
   };
   boot = {
     supportedFilesystems = ["ntfs"];
-    initrd.verbose = false;
     plymouth.enable = true;
     kernelPackages = pkgs.linuxPackages_xanmod_latest;
     # https://github.com/chaotic-cx/nyx/issues/1158

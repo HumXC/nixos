@@ -50,34 +50,30 @@
         cmake
         ffmpeg
         p7zip
-        cowsay
         file
 
         (writeShellScriptBin "python" ''
           export LD_LIBRARY_PATH=$NIX_LD_LIBRARY_PATH
           exec ${python3}/bin/python "$@"
         '')
-        foliate
 
         pavucontrol
-
         aria2
         lightpanda
-        bottles
         xppen
       ]
       ++ (with pkgs.unstable; [
         telegram-desktop
         godot_4
         gdscript-formatter
-        orca-slicer
         mpv
         swayimg
         krita
         go-musicfox
-        (qq.override {
-          commandLineArgs = "--ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --disable-gpu";
-        })
+        qq
+        # (qq.override {
+        #   commandLineArgs = "--ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --disable-gpu";
+        # })
         obsidian
         agent-browser
         bun
@@ -107,15 +103,13 @@
 
         inputs.comfyui.packages.${system}.default
 
-        wlvncc
-
         # pi agent sandbox
         ripgrep
         bubblewrap
         socat
-        kicad
+        # kicad
         flameshot
-
+        dust
         blender
       ];
   };
@@ -130,7 +124,7 @@
     };
   };
   programs.obs-studio = {
-    enable = true;
+    enable = false;
     plugins = with pkgs.obs-studio-plugins; [
       obs-backgroundremoval
       obs-pipewire-audio-capture
@@ -151,23 +145,22 @@
   systemd.user.services.deepseek-harness = {
     Unit = {
       Description = "DeepSeek Harness web server";
-      After = ["network.target"];
+      After = ["graphical-session.target"];
+      PartOf = ["graphical-session.target"];
     };
 
     Service = {
       Type = "exec";
       WorkingDirectory = "%h";
-
       ExecStart = "${pkgs.bash}/bin/bash %h/.local/bin/dsh web --no-open";
-
       Environment = [
-        "PATH=%h/.local/share/dsh-node/runtime/bin:%h/.npm-packages/bin:/run/current-system/sw/bin"
+        "PATH=%h/.local/share/dsh-node/runtime/bin:%h/.npm-packages/bin:%h/.local/bin:%h/.nix-profile/bin:/etc/profiles/per-user/%u/bin:/run/current-system/sw/bin"
         "NPM_CONFIG_PREFIX=%h/.npm-packages"
       ];
     };
 
     Install = {
-      WantedBy = ["default.target"];
+      WantedBy = ["graphical-session.target"];
     };
   };
 }

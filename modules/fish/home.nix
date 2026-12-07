@@ -12,7 +12,7 @@
 in {
   options.aris.fish.enable = lib.mkEnableOption "fish";
   config = lib.mkIf cfg.enable {
-    home.packages = with pkgs; [zoxide eza ghostty.terminfo];
+    home.packages = with pkgs; [zoxide eza unstable.ghostty.terminfo];
     programs.starship = {
       enable = true;
       settings =

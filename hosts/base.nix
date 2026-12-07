@@ -41,6 +41,9 @@ in {
       outputs.overlays.extra-lib
     ];
     config.allowUnfree = true;
+    config.problems.handlers = {
+      "gtk+".broken = "ignore";
+    };
   };
   programs.nh = {
     enable = true;

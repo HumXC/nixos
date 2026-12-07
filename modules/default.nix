@@ -57,6 +57,10 @@ in {
                 outputs.overlays.extra-lib
               ];
               config.allowUnfree = true;
+              config.gtk.gtk2.enable = false;
+              config.problems.handlers = {
+                "gtk+".broken = "ignore";
+              };
             };
             programs.git.settings = {
               safe.directory = "/etc/nixos";
